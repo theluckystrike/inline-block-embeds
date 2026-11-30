@@ -109,7 +109,15 @@ async function focusWindow(): Promise<void> {
 async function setCursor(line: number, ch: number): Promise<void> {
 	await focusWindow();
 	// A real click on the last line gives the editor the focus that a cursor set by code does not give.
-	await browser.$(`${ACTIVE} .markdown-source-view .cm-content > .cm-line:last-child`).click();
+	// When a heading embed (.markdown-preview-view) overlaps the last line, fall back to focusing .cm-content directly.
+	try {
+		await browser.$(`${ACTIVE} .markdown-source-view .cm-content > .cm-line:last-child`).click();
+	} catch (err) {
+		if (!String(err).includes('element click intercepted')) throw err;
+		await browser.execute((sel: string) => {
+			document.querySelector<HTMLElement>(`${sel} .markdown-source-view .cm-content`)?.focus();
+		}, ACTIVE);
+	}
 	await browser.executeObsidian(
 		({ app }, l, c) => {
 			const editor = app.workspace.activeEditor?.editor;
