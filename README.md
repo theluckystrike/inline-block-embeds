@@ -114,13 +114,16 @@ The embed is alone on its line, or the block is a table, a code block, a callout
 
 No. It draws block embeds only, with `#^id`. Heading embeds, whole note embeds and ranges of blocks stay as Obsidian draws them.
 
-### Can I edit the block from the sentence?
+## NoteMods Pro
 
-Not in place. Ctrl or Cmd click opens the source block, and changes there show in the sentence at once.
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
 
-### How is this different from the CSS snippets in the forum?
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
 
-The snippets restyle the box and broke after Obsidian updates. This plugin reads the block with the public API and draws real inline text.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
