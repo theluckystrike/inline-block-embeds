@@ -25,7 +25,13 @@ export function redrawViews(path: string | null = null): void {
 	for (const [view, targets] of Array.from(views)) {
 		const lines = lineTargets.get(view.state.doc);
 		const hit = (set: Set<string> | undefined): boolean => !!set && (set.has(MISSING) || (path !== null && set.has(path)));
-		if (path === null || hit(targets) || hit(lines)) view.dispatch({ effects: redrawEffect.of(null) });
+		if (path === null || hit(targets) || hit(lines)) {
+			try {
+				view.dispatch({ effects: redrawEffect.of(null) });
+			} catch {
+				views.delete(view);
+			}
+		}
 	}
 }
 
@@ -77,7 +83,7 @@ class InlineWidget extends WidgetType {
 			} catch {
 				return;
 			}
-			view.dispatch({ selection: { anchor: pos + 3 }, scrollIntoView: false });
+			view.dispatch({ selection: { anchor: Math.min(pos + 3, view.state.doc.length) }, scrollIntoView: false });
 			view.focus();
 		});
 		return el;

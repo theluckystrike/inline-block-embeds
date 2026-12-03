@@ -72,7 +72,7 @@ export class ReadingView {
 		const info = ctx.getSectionInfo(el);
 		if (!info) return null;
 		const map = new Map<string, Array<string | null>>();
-		const lines = info.text.split('\n').slice(info.lineStart, info.lineEnd + 1);
+		const lines = info.text.replace(/\r/g, '').split('\n').slice(info.lineStart, info.lineEnd + 1);
 		for (const line of lines) {
 			for (const m of selectEmbeds(line)) {
 				const list = map.get(m.linktext) ?? [];

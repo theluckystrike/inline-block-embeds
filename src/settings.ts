@@ -25,10 +25,10 @@ export const DEFAULT_SETTINGS: InlineBlockEmbedsSettings = {
 
 /** Fills gaps and drops bad values from saved data, so old or hand-edited data.json never breaks the plugin. */
 export function normalizeSettings(saved: Partial<InlineBlockEmbedsSettings> | null | undefined): InlineBlockEmbedsSettings {
-	const s = saved ?? {};
+	const s = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
 	return {
 		drawAll: typeof s.drawAll === 'boolean' ? s.drawAll : DEFAULT_SETTINGS.drawAll,
-		style: typeof s.style === 'string' && s.style in STYLES ? s.style : DEFAULT_SETTINGS.style,
+		style: typeof s.style === 'string' && Object.prototype.hasOwnProperty.call(STYLES, s.style) ? s.style : DEFAULT_SETTINGS.style,
 	};
 }
 

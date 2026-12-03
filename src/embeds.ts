@@ -228,11 +228,13 @@ function markComments(lines: string[], kinds: LineKind[]): void {
 /** Removes the `^id` marker, and for a list item the list marker and the task box. Joins lines with a space. */
 export function cleanBlock(raw: string, blockId: string, kind: BlockKind): string {
 	let lines = raw.replace(/\r/g, '').split('\n');
-	const marker = new RegExp(`(?:^|\\s+)\\^${escapeRe(blockId)}\\s*$`);
-	for (let k = lines.length - 1; k >= 0; k--) {
-		if ((lines[k] ?? '').trim() === '') continue;
-		lines[k] = (lines[k] ?? '').replace(marker, '');
-		break;
+	if (blockId) {
+		const marker = new RegExp(`(?:^|\\s+)\\^${escapeRe(blockId)}\\s*$`);
+		for (let k = lines.length - 1; k >= 0; k--) {
+			if ((lines[k] ?? '').trim() === '') continue;
+			lines[k] = (lines[k] ?? '').replace(marker, '');
+			break;
+		}
 	}
 	if (kind === 'listItem' && lines.length) lines[0] = (lines[0] ?? '').replace(LIST_MARK_RE, '');
 	lines = lines.map((l) => l.trim()).filter((l) => l !== '');
@@ -246,6 +248,7 @@ export function isListLine(line: string): boolean {
 
 /** Pure locator: finds the block with this id in note text, as Obsidian does, and gives its kind and raw lines. */
 export function locateBlock(source: string, blockId: string): { kind: BlockKind; raw: string } | null {
+	if (!blockId.trim()) return null;
 	const lines = source.replace(/\r/g, '').split('\n');
 	const kinds = classifyLines(lines);
 	const idRe = new RegExp(`(?:^|\\s)\\^${escapeRe(blockId)}\\s*$`);
@@ -305,7 +308,7 @@ export function inlineText(source: string, blockId: string, listItems = true): I
 
 /** The key that names one block for loop checks: the note path and the id. */
 export function blockKey(path: string, blockId: string): string {
-	return `${path}#^${blockId.toLowerCase()}`;
+	return `${path.replace(/\\/g, '/')}#^${blockId.toLowerCase()}`;
 }
 
 /** Rule 18: inline at depth 1 to 3, a loop or a deeper level shows the link text. */
@@ -322,7 +325,9 @@ const NATIVE_RE = /!\[\[([^[\]|#\n]*)(?:#([^^[\]|\n][^[\]|\n]*))?(?:\|[^[\]\n]*)
 export function sectionLines(source: string, heading: string | null): string[] {
 	const lines = source.replace(/\r/g, '').split('\n');
 	if (heading === null) return lines;
-	const start = lines.findIndex((l) => new RegExp(`^#{1,6}\\s+${escapeRe(heading.trim())}\\s*$`).test(l));
+	const target = heading.trim();
+	if (target === '') return [];
+	const start = lines.findIndex((l) => new RegExp(`^#{1,6}\\s+${escapeRe(target)}\\s*$`).test(l));
 	if (start === -1) return [];
 	const level = /^#+/.exec(lines[start] ?? '')?.[0].length ?? 1;
 	const out: string[] = [];

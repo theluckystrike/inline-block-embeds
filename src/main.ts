@@ -28,8 +28,11 @@ export default class InlineBlockEmbedsPlugin extends Plugin {
 	reading: ReadingView | null = null;
 	private settingTab: InlineBlockEmbedsSettingTab | null = null;
 	private editTimers = new Map<string, number>();
+	private rerenderTimers = new Map<MarkdownView, number>();
+	private unloaded = false;
 
 	async onload(): Promise<void> {
+		this.unloaded = false;
 		// First: "What's new" reads its state before the settings load (packages/hello). It does not wait.
 		setupHello(this, WHATS_NEW);
 		await this.loadSettings();
@@ -104,6 +107,7 @@ export default class InlineBlockEmbedsPlugin extends Plugin {
 		this.register(() => afterRename.cancel());
 
 		this.app.workspace.onLayoutReady(() => {
+			if (this.unloaded) return;
 			void pro.refresh();
 			this.registerInterval(window.setInterval(() => void pro.refresh(), PRO_TICK_MS));
 			this.redrawAll();
@@ -111,10 +115,16 @@ export default class InlineBlockEmbedsPlugin extends Plugin {
 	}
 
 	onunload(): void {
+		this.unloaded = true;
 		for (const t of this.editTimers.values()) window.clearTimeout(t);
 		this.editTimers.clear();
+		for (const t of this.rerenderTimers.values()) window.clearTimeout(t);
+		this.rerenderTimers.clear();
 		this.inline?.clear();
 		this.inline = null;
+		this.reading = null;
+		this.pro = null;
+		this.settingTab = null;
 		resetPro();
 		this.rerenderReading();
 	}
@@ -126,24 +136,24 @@ export default class InlineBlockEmbedsPlugin extends Plugin {
 
 	/** Settings or Pro changed: redraw editors and Reading views. */
 	redrawAll(): void {
+		if (this.unloaded) return;
 		this.redrawEditors();
 		this.rerenderReading();
 		this.inline?.refreshFile(null);
 	}
 
-	private pendingRerender = new Set<MarkdownView>();
-
 	/** Renders the Reading view that holds el again, once for a burst of changes. */
 	private rerenderViewOf(el: HTMLElement): void {
+		if (this.unloaded) return;
 		this.app.workspace.iterateAllLeaves((leaf) => {
 			const view = leaf.view;
 			if (!(view instanceof MarkdownView) || view.getMode() !== 'preview' || !view.containerEl.contains(el)) return;
-			if (this.pendingRerender.has(view)) return;
-			this.pendingRerender.add(view);
-			window.setTimeout(() => {
-				this.pendingRerender.delete(view);
-				view.previewMode.rerender(true);
+			if (this.rerenderTimers.has(view)) return;
+			const timer = window.setTimeout(() => {
+				this.rerenderTimers.delete(view);
+				if (!this.unloaded && view.getMode() === 'preview') view.previewMode.rerender(true);
 			}, RENAME_DELAY_MS);
+			this.rerenderTimers.set(view, timer);
 		});
 	}
 

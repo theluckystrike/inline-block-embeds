@@ -15,8 +15,26 @@ describe('InlineBlockEmbedsPlugin', () => {
 
 	it('repairs bad saved settings', () => {
 		expect(normalizeSettings({ drawAll: 'yes' as never, style: 'loud' as never })).toEqual(DEFAULT_SETTINGS);
+		expect(normalizeSettings({ style: 'toString' as never })).toEqual(DEFAULT_SETTINGS);
+		expect(normalizeSettings('corrupted' as never)).toEqual(DEFAULT_SETTINGS);
+		expect(normalizeSettings([] as never)).toEqual(DEFAULT_SETTINGS);
 		expect(normalizeSettings(null)).toEqual(DEFAULT_SETTINGS);
 		expect(normalizeSettings({ style: 'background' }).style).toBe('background');
+	});
+
+	it('clears state cleanly on unload', async () => {
+		const app = App.createConfigured__({ files: { 'notes/a.md': '# Hello world' } });
+		const plugin = new InlineBlockEmbedsPlugin(app as never, manifest as never);
+		await plugin.onload();
+		expect(plugin.inline).not.toBeNull();
+		expect(plugin.reading).not.toBeNull();
+		expect(plugin.pro).not.toBeNull();
+		plugin.onunload();
+		expect(plugin.inline).toBeNull();
+		expect(plugin.reading).toBeNull();
+		expect(plugin.pro).toBeNull();
+		// Post-unload redrawAll should be a safe no-op.
+		expect(() => plugin.redrawAll()).not.toThrow();
 	});
 
 	it('keeps the Pro options off without Pro', () => {

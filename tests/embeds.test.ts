@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_DEPTH, blockKey, classifyLines, cleanBlock, codeSpans, expandInline, inlineText, locateBlock, nestState, selectEmbeds } from '../src/embeds';
+import { MAX_DEPTH, blockKey, classifyLines, cleanBlock, codeSpans, expandInline, inlineText, locateBlock, nestState, sectionLines, selectEmbeds } from '../src/embeds';
 
 describe('selectEmbeds', () => {
 	it('selects an embed with text only after it', () => {
@@ -60,6 +60,13 @@ describe('cleanBlock and locateBlock', () => {
 	it('reads the right block when two blocks have ids', () => {
 		expect(inlineText('One ^a\n\nTwo ^b', 'b').text).toBe('Two');
 	});
+	it('ignores empty or whitespace block ids and empty headings', () => {
+		expect(locateBlock('Text ^', '')).toBeNull();
+		expect(locateBlock('Text ^', '   ')).toBeNull();
+		expect(cleanBlock('Keep trailing ^', '', 'paragraph')).toBe('Keep trailing ^');
+		expect(sectionLines('# \nBody', '')).toEqual([]);
+		expect(sectionLines('# \nBody', '   ')).toEqual([]);
+	});
 });
 
 describe('nestState and expandInline', () => {
@@ -72,8 +79,9 @@ describe('nestState and expandInline', () => {
 	it('finds a loop before the depth limit', () => {
 		expect(nestState(['a', 'k'], 'k')).toBe('loop');
 	});
-	it('makes case insensitive keys for block ids', () => {
+	it('makes case insensitive keys for block ids and normalizes Windows paths', () => {
 		expect(blockKey('A.md', 'P1')).toBe('A.md#^p1');
+		expect(blockKey('folder\\sub\\A.md', 'P1')).toBe('folder/sub/A.md#^p1');
 	});
 	it('ends on a large ring of notes with no exception', () => {
 		const files: Record<string, string> = {};
