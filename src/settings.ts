@@ -65,7 +65,23 @@ export class InlineBlockEmbedsSettingTab extends PluginSettingTab {
 
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		return [
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'inline-block-embeds', surface: 'settings', detail: PRO_UI.proSummary }); } },
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'inline-block-embeds',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Render list item blocks inline with bullets, numbers, and task boxes stripped',
+							'Draw standalone single-line block embeds inline across notes',
+							'Choose soft background or seamless none styles for inline embeds',
+						],
+					});
+				},
+			},
 			{
 				name: 'Draw every block embed inline',
 				desc: 'Pro. Also draw a block embed that is alone on its line as inline text. When this is off, only an embed with other text on its line is inline.',
