@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHAIN_ATTR, blockFromCache, chainAbove, kindOf, replaceTokens, unwrapInto } from '../src/render';
 import { nestState } from '../src/embeds';
-import { lineHasOtherContent, nativesBetween } from '../src/reading';
+import { altAlias, lineHasOtherContent, nativesBetween } from '../src/reading';
 import type { BlockSubpathResult, CachedMetadata } from 'obsidian';
 
 function html(markup: string): HTMLElement {
@@ -114,5 +114,15 @@ describe('chainAbove (review C1: the chain goes through embeds that Obsidian dra
 	});
 	it('stops past depth 3 when the chain holds native levels', () => {
 		expect(nestState(['A.md#^a', 'native:B#H', 'C.md#^c'], 'D.md#^d')).toBe('depth');
+	});
+});
+
+describe('altAlias', () => {
+	it('ignores default alt formats with or without .md extension and keeps real aliases', () => {
+		const el = document.createElement('span');
+		el.setAttribute('alt', 'Notes/Plan > ^p1');
+		expect(altAlias(el, 'Notes/Plan.md', 'p1')).toBeNull();
+		el.setAttribute('alt', 'Quarterly target');
+		expect(altAlias(el, 'Notes/Plan.md', 'p1')).toBe('Quarterly target');
 	});
 });

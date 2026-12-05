@@ -182,6 +182,12 @@ export class InlineEmbeds {
 			event.stopPropagation();
 			this.open(live.ref, sourcePath, event);
 		});
+		el.addEventListener('auxclick', (event) => {
+			if (event.button !== 1) return;
+			event.preventDefault();
+			event.stopPropagation();
+			void this.app.workspace.openLinkText(live.ref.linktext, sourcePath, 'tab');
+		});
 		const done = this.fill(live);
 		return { el, done };
 	}

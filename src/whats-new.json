@@ -1,9 +1,9 @@
 {
 	"id": "inline-block-embeds",
 	"name": "Inline Block Embeds",
-	"version": "1.0.8",
+	"version": "1.0.12",
 	"changes": [
-		"The Pro notice of Inline Block Embeds now says that one payment turns on Pro in every NoteMods plugin."
+		"Added middle-click to open the source block in a new tab, trimmed embed src attributes in Reading view, and handled .md extensions in default embed alt text."
 	],
 	"tip": "Hold Ctrl or Cmd and click the inline text to open the source block. A plain click shows the embed link so you can edit it.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Inline Block Embeds is one of over 100 small plugins that I make. Thank you for trusting it with your notes.",

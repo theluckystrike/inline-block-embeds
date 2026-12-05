@@ -77,6 +77,23 @@ describe('refresh of a 3 level chain (review round 2, major)', () => {
 		}
 	});
 
+	it('opens the source block in a new tab on middle-click', async () => {
+		mockRender();
+		const openLinkText = vi.fn();
+		const app: Record<string, unknown> = {};
+		app['workspace'] = { trigger: () => undefined, openLinkText };
+		const inline = new Stub(app as never, 'inline-block-embeds', () => ({ drawAll: false, listItems: true, style: 'underline' }));
+		const owner = new Component();
+		owner.load();
+		const ref: EmbedRef = { path: 'C1', blockId: 'c', linktext: 'C1#^c', display: 'C1#^c' };
+		const { el } = inline.createSpan(inline.plan(ref), 'Host.md', [], owner);
+		await settle(inline);
+		const evt = new MouseEvent('auxclick', { button: 1, bubbles: true, cancelable: true });
+		el.dispatchEvent(evt);
+		expect(evt.defaultPrevented).toBe(true);
+		expect(openLinkText).toHaveBeenCalledWith('C1#^c', 'Host.md', 'tab');
+	});
+
 	it('gives the missing look when a read fails, with no unhandled rejection', async () => {
 		const { inline, el } = setup();
 		await settle(inline);

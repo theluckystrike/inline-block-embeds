@@ -101,7 +101,7 @@ export class ReadingView {
 		const waits: Promise<void>[] = [];
 		for (const embed of embeds) {
 			if (!embed.isConnected && !embed.parentElement) continue;
-			const src = embed.getAttribute('src') ?? '';
+			const src = (embed.getAttribute('src') ?? '').trim();
 			const m = SRC_RE.exec(src);
 			if (!m) continue;
 			const path = (m[1] ?? '').trim();
@@ -148,8 +148,18 @@ export function nativesBetween(el: HTMLElement, root: HTMLElement): string[] {
 }
 
 /** The alias from the alt text of the core element, when the section text is not known. */
-function altAlias(embed: HTMLElement, path: string, blockId: string): string | null {
+export function altAlias(embed: HTMLElement, path: string, blockId: string): string | null {
 	const alt = (embed.getAttribute('alt') ?? '').trim();
-	const defaults = new Set(['', `${path}#^${blockId}`, `${path} > ^${blockId}`, `${path} > ${blockId}`, `^${blockId}`]);
+	const bare = path.replace(/\.md$/i, '');
+	const defaults = new Set([
+		'',
+		`${path}#^${blockId}`,
+		`${path} > ^${blockId}`,
+		`${path} > ${blockId}`,
+		`${bare}#^${blockId}`,
+		`${bare} > ^${blockId}`,
+		`${bare} > ${blockId}`,
+		`^${blockId}`,
+	]);
 	return defaults.has(alt) ? null : alt;
 }
