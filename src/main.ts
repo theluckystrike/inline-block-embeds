@@ -4,6 +4,7 @@ import { createGitHubSponsors } from './license/github-obsidian';
 import { SPONSORS, bindPro, isPro, onProChange, resetPro } from './pro';
 import { DEFAULT_SETTINGS, InlineBlockEmbedsSettingTab, effectiveOptions, normalizeSettings, type InlineBlockEmbedsSettings } from './settings';
 import { InlineEmbeds } from './render';
+import { embedAtOffset } from './embeds';
 import { inlineEmbedExtension, redrawViews } from './editor';
 import { ReadingView } from './reading';
 import { setupHello } from './hello/index';
@@ -50,6 +51,20 @@ export default class InlineBlockEmbedsPlugin extends Plugin {
 		this.inline = inline;
 		this.registerHoverLinkSource(this.manifest.id, { display: 'Inline Block Embeds', defaultMod: false });
 		this.registerEditorExtension(inlineEmbedExtension(inline));
+		this.addCommand({
+			id: 'open-source-block-at-cursor',
+			name: 'Open source block at cursor',
+			editorCheckCallback: (checking, editor, ctx) => {
+				const cursor = editor.getCursor();
+				const line = editor.getLine(cursor.line);
+				const match = embedAtOffset(line, cursor.ch);
+				if (!match) return false;
+				if (!checking) {
+					void this.app.workspace.openLinkText(match.linktext, ctx.file?.path ?? '', 'tab');
+				}
+				return true;
+			},
+		});
 		const reading = new ReadingView(inline);
 		this.reading = reading;
 		// Spans of a render with no component belong to this plugin, are dropped when they stay out of the document,

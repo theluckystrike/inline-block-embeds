@@ -32,7 +32,7 @@ Reading view shows the same inline text in a span inside the paragraph. PDF expo
 
 ### Hover preview and jump to the source
 
-Rest the pointer on the inline text to see the source block in the core page preview. Hold Ctrl (Cmd on macOS) and click to open the source note at the block in a new tab. The plugin adds itself to the list in "Settings → Page preview", so you can ask for Ctrl or Cmd there too.
+Rest the pointer on the inline text to see the source block in the core page preview. Hold Ctrl (Cmd on macOS) and click to open the source note at the block in a new tab, or run the "Open source block at cursor" command while editing to jump from the keyboard. The plugin adds itself to the list in "Settings → Page preview", so you can ask for Ctrl or Cmd there too.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/inline-block-embeds/HEAD/docs/hover.png" alt="The core page preview of the source block, shown under the inline text" width="720">
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_DEPTH, blockKey, classifyLines, cleanBlock, codeSpans, expandInline, inlineText, locateBlock, nestState, sectionLines, selectEmbeds } from '../src/embeds';
+import { MAX_DEPTH, blockKey, classifyLines, cleanBlock, codeSpans, embedAtOffset, expandInline, inlineText, locateBlock, nestState, sectionLines, selectEmbeds } from '../src/embeds';
 
 describe('selectEmbeds', () => {
 	it('selects an embed with text only after it', () => {
@@ -127,5 +127,24 @@ describe('mixed loops through embeds that Obsidian draws (review C1)', () => {
 	it('stops a loop of two heading embeds and one block', () => {
 		const files = { A: 'a ![[B#H]] a ^a\n\n# H2\n\nback ![[A#^a]] here', B: '# H\n\nb ![[A#H2]] b' };
 		expect(expandInline(files, 'A', 'a')).toBe('a [b [back A#^a here] b] a');
+	});
+});
+
+describe('embedAtOffset', () => {
+	it('finds the embed when the cursor is inside or on its boundaries', () => {
+		const line = 'See ![[Sources#^yield|yield]] and ![[#^local]] now.';
+		expect(embedAtOffset(line, 3)).toBeNull();
+		expect(embedAtOffset(line, 4)?.linktext).toBe('Sources#^yield');
+		expect(embedAtOffset(line, 15)?.linktext).toBe('Sources#^yield');
+		expect(embedAtOffset(line, 29)?.linktext).toBe('Sources#^yield');
+		expect(embedAtOffset(line, 30)).toBeNull();
+		expect(embedAtOffset(line, 38)?.linktext).toBe('#^local');
+	});
+
+	it('ignores embeds inside inline code spans and out-of-range offsets', () => {
+		const line = 'Code `![[Sources#^yield]]` text';
+		expect(embedAtOffset(line, 10)).toBeNull();
+		expect(embedAtOffset(line, -1)).toBeNull();
+		expect(embedAtOffset(line, line.length + 1)).toBeNull();
 	});
 });

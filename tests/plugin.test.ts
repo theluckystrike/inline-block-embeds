@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { App } from 'obsidian-test-mocks/obsidian';
 import InlineBlockEmbedsPlugin from '../src/main';
 import { DEFAULT_SETTINGS, effectiveOptions, normalizeSettings } from '../src/settings';
@@ -41,5 +41,32 @@ describe('InlineBlockEmbedsPlugin', () => {
 		const saved = { drawAll: true, style: 'none' as const };
 		expect(effectiveOptions(saved, false)).toEqual({ drawAll: false, listItems: false, style: 'underline' });
 		expect(effectiveOptions(saved, true)).toEqual({ drawAll: true, listItems: true, style: 'none' });
+	});
+
+	it('registers and runs the open-source-block-at-cursor command', async () => {
+		const app = App.createConfigured__({ files: { 'notes/a.md': 'Check ![[Sources#^yield]] today.' } });
+		const plugin = new InlineBlockEmbedsPlugin(app as never, manifest as never);
+		const commands: Array<{ id: string; editorCheckCallback?: (checking: boolean, editor: unknown, ctx: unknown) => boolean }> = [];
+		vi.spyOn(plugin, 'addCommand').mockImplementation((cmd) => {
+			commands.push(cmd as never);
+			return cmd;
+		});
+		const openSpy = vi.spyOn(app.workspace, 'openLinkText').mockResolvedValue(undefined);
+		await plugin.onload();
+
+		const cmd = commands.find((c) => c.id === 'open-source-block-at-cursor');
+		expect(cmd?.editorCheckCallback).toBeDefined();
+
+		const editorAtPlain = { getCursor: () => ({ line: 0, ch: 1 }), getLine: () => 'Check ![[Sources#^yield]] today.' };
+		expect(cmd!.editorCheckCallback!(true, editorAtPlain, { file: { path: 'notes/a.md' } })).toBe(false);
+		expect(openSpy).not.toHaveBeenCalled();
+
+		const editorAtEmbed = { getCursor: () => ({ line: 0, ch: 12 }), getLine: () => 'Check ![[Sources#^yield]] today.' };
+		expect(cmd!.editorCheckCallback!(true, editorAtEmbed, { file: { path: 'notes/a.md' } })).toBe(true);
+		expect(openSpy).not.toHaveBeenCalled();
+
+		expect(cmd!.editorCheckCallback!(false, editorAtEmbed, { file: { path: 'notes/a.md' } })).toBe(true);
+		expect(openSpy).toHaveBeenCalledWith('Sources#^yield', 'notes/a.md', 'tab');
+		plugin.onunload();
 	});
 });

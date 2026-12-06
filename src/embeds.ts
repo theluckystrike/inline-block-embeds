@@ -118,6 +118,15 @@ export function selectEmbeds(line: string, drawAll = false): EmbedMatch[] {
 	return found;
 }
 
+/** The block embed in `line` that contains character `offset` (inclusive of boundaries), or null. */
+export function embedAtOffset(line: string, offset: number, drawAll = false): EmbedMatch | null {
+	if (offset < 0 || offset > line.length) return null;
+	for (const e of selectEmbeds(line, drawAll)) {
+		if (offset >= e.from && offset <= e.to) return e;
+	}
+	return null;
+}
+
 /** The kind of each line of a note: front matter, fenced code, math, table and callout lines are not plain text. */
 export function classifyLines(lines: string[]): LineKind[] {
 	const kinds: LineKind[] = lines.map(() => 'text');
