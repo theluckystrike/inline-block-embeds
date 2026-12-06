@@ -94,6 +94,37 @@ describe('refresh of a 3 level chain (review round 2, major)', () => {
 		expect(openLinkText).toHaveBeenCalledWith('C1#^c', 'Host.md', 'tab');
 	});
 
+	it('sets link ARIA attributes and opens the source block with Enter or Space', async () => {
+		mockRender();
+		const openLinkText = vi.fn();
+		const app: Record<string, unknown> = {};
+		app['workspace'] = { trigger: () => undefined, openLinkText };
+		const inline = new Stub(app as never, 'inline-block-embeds', () => ({ drawAll: false, listItems: true, style: 'underline' }));
+		const owner = new Component();
+		owner.load();
+		const ref: EmbedRef = { path: 'C1', blockId: 'c', linktext: 'C1#^c', display: 'C1#^c' };
+		const { el } = inline.createSpan(inline.plan(ref), 'Host.md', [], owner);
+		await settle(inline);
+		expect(el.getAttribute('role')).toBe('link');
+		expect(el.getAttribute('tabindex')).toBe('0');
+		expect(el.getAttribute('aria-label')).toBe('Embedded block C1#^c');
+
+		const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+		el.dispatchEvent(enter);
+		expect(enter.defaultPrevented).toBe(true);
+		expect(openLinkText).toHaveBeenCalledWith('C1#^c', 'Host.md', false);
+
+		const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+		el.dispatchEvent(space);
+		expect(space.defaultPrevented).toBe(true);
+		expect(openLinkText).toHaveBeenCalledTimes(2);
+
+		inline.clear();
+		expect(inline.size).toBe(0);
+		expect(inline.pending).toBe(0);
+		expect(inline.queued).toBe(0);
+	});
+
 	it('gives the missing look when a read fails, with no unhandled rejection', async () => {
 		const { inline, el } = setup();
 		await settle(inline);

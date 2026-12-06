@@ -172,6 +172,8 @@ export class InlineEmbeds {
 			live.gen++;
 		});
 		el.setAttr('data-ibe-link', plan.ref.linktext);
+		el.setAttr('role', 'link');
+		el.setAttr('tabindex', '0');
 		el.addEventListener('mouseover', (event) => {
 			if (live.plan.state !== 'inline') return;
 			this.app.workspace.trigger('hover-link', { event, source: this.pluginId, hoverParent: live.hover, targetEl: el, linktext: live.plan.ref.linktext, sourcePath });
@@ -187,6 +189,12 @@ export class InlineEmbeds {
 			event.preventDefault();
 			event.stopPropagation();
 			void this.app.workspace.openLinkText(live.ref.linktext, sourcePath, 'tab');
+		});
+		el.addEventListener('keydown', (event) => {
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			event.preventDefault();
+			event.stopPropagation();
+			void this.app.workspace.openLinkText(live.ref.linktext, sourcePath, Keymap.isModEvent(event));
 		});
 		const done = this.fill(live);
 		return { el, done };
@@ -231,7 +239,7 @@ export class InlineEmbeds {
 			el.addClass('is-unresolved');
 			el.setAttr('aria-label', `No block ${live.ref.linktext}`);
 		} else {
-			el.removeAttribute('aria-label');
+			el.setAttr('aria-label', `Embedded block ${live.ref.linktext}`);
 		}
 	}
 
@@ -428,6 +436,8 @@ export class InlineEmbeds {
 	clear(): void {
 		this.live.clear();
 		this.unsaved.clear();
+		this.waiting.length = 0;
+		this.inFlight = 0;
 	}
 }
 

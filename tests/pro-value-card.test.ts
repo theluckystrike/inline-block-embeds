@@ -35,7 +35,7 @@ describe('ProValueCard in settings', () => {
 		const setting = new Setting(document.createElement('div'));
 		row.render(setting, {} as never);
 		expect(setting.settingEl.textContent).toContain(PRO_VALUE_HEADLINE);
-		expect(PRO_VALUE_HEADLINE).toBe('One $29 payment unlocks lifetime Pro across 260+ NoteMods plugins');
+		expect(PRO_VALUE_HEADLINE).toBe('One $29 payment unlocks lifetime Pro across 278+ NoteMods plugins');
 
 		const primary = setting.settingEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta-primary');
 		expect(primary?.getAttribute('href')).toBe(PRO_SPONSOR_CHECKOUT_URL);
@@ -49,11 +49,11 @@ describe('ProValueCard in settings', () => {
 		const link = setting.settingEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta');
 		expect(link?.getAttribute('href')).toBe('https://notemods.com/pro/go?p=inline-block-embeds&s=settings');
 		expect(link?.textContent).toBe(PRO_VALUE_CTA_TEXT);
-		expect(PRO_VALUE_CTA_TEXT).toBe('Compare all 260+ Pro plugins');
+		expect(PRO_VALUE_CTA_TEXT).toBe('Compare all 278+ Pro plugins');
 
 		const brat = setting.settingEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-brat');
 		expect(brat?.textContent).toBe(PRO_BRAT_CTA_TEXT);
-		expect(PRO_BRAT_CTA_TEXT).toBe('Install 123+ Bases and MCP plugins via BRAT');
+		expect(PRO_BRAT_CTA_TEXT).toBe('Install 141+ Bases and MCP plugins via BRAT');
 
 		expect(setting.settingEl.textContent).toContain(PRO_VALUE_ACTIVATION_NOTE);
 
