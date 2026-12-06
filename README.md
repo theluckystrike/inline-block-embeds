@@ -10,7 +10,7 @@ Write a block embed the usual way, inside a sentence. The plugin finds each `![[
 
 <img src="https://raw.githubusercontent.com/theluckystrike/inline-block-embeds/HEAD/docs/inline-block-embeds.gif" alt="A sentence with a block embed: first a framed box that breaks the line, then the block text inside the sentence, then the raw link when the cursor enters it" width="720">
 
-The free version handles paragraph blocks inline in Live Preview and Reading view with hover preview and Ctrl or Cmd click. Pro adds list item blocks, every block embed inline, and two more styles for [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=inline-block-embeds) or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=inline-block-embeds).
+The free version handles paragraph blocks inline in Live Preview and Reading view with hover preview and Ctrl or Cmd click. Pro adds list item blocks, every block embed inline, and two more styles for [$29 lifetime one-time](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time&metadata_source=inline-block-embeds) or [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring&metadata_source=inline-block-embeds).
 
 ### The box that it replaces
 
@@ -94,7 +94,7 @@ After a minor or major update, this plugin opens one What's new tab in the backg
 
 Follow these steps to sign in and enable Pro.
 
-1. Sponsor via GitHub Sponsors for [$29 once](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=inline-block-embeds) or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=inline-block-embeds). A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
+1. Sponsor via GitHub Sponsors for [$29 lifetime one-time](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time&metadata_source=inline-block-embeds) or [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring&metadata_source=inline-block-embeds). A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply.
 2. In Obsidian, open the settings of Inline Block Embeds and select "Sign in with GitHub".
 3. The plugin copies a code and opens github.com/login/device. Paste the code there and approve.
 
@@ -116,12 +116,12 @@ No. It draws block embeds only, with `#^id`. Heading embeds, whole note embeds a
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is [$29 once on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) before the next tier moves to $49 and then $79, or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is [$29 lifetime one-time on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time) before the next tier moves to $49 and then $79, or [$9/mo monthly on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring) (cancel anytime).
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once or $9 a month (next lifetime tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 lifetime once or $9/mo monthly (cancel anytime) | All Pro features in this plugin and every NoteMods plugin |
 
 Browse the free [NoteMods tools](https://notemods.com/tools/), explore the [NoteMods starter vault](https://notemods.com/starter-vault/), or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
@@ -164,6 +164,7 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 | Activation method | None needed | Instant GitHub sign-in with no license keys |
 | Obsidian Starter Vaults | [35 free Starter Vaults](https://notemods.com/starter-vault/) | [35 free Starter Vaults](https://notemods.com/starter-vault/) |
 
-- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565)
+- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time)
+- [Sponsor $9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)

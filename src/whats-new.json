@@ -1,9 +1,9 @@
 {
 	"id": "inline-block-embeds",
 	"name": "Inline Block Embeds",
-	"version": "1.0.13",
+	"version": "1.0.14",
 	"changes": [
-		"Added keyboard navigation with Enter or Space on inline embeds, descriptive ARIA labels for resolved blocks, and cleaner render queue reset on unload."
+		"Added a clear $9/mo monthly (cancel anytime) GitHub Sponsors option alongside the $29 lifetime choice in settings."
 	],
 	"tip": "Hold Ctrl or Cmd and click the inline text to open the source block. A plain click shows the embed link so you can edit it.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Inline Block Embeds is one of over 100 small plugins that I make. Thank you for trusting it with your notes.",
